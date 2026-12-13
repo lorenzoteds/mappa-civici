@@ -632,8 +632,8 @@
     pane: 'hybridOverlayPane'
   });
 
-  const textLabelsOverlay = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd',
+  const textLabelsOverlay = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+    maxNativeZoom: 18,
     maxZoom: 20,
     pane: 'hybridOverlayPane'
   });
