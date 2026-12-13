@@ -615,10 +615,10 @@
   map.getPane('hybridOverlayPane').style.zIndex = '650';
   map.getPane('hybridOverlayPane').style.pointerEvents = 'none';
 
-  const streetLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-    maxNativeZoom: 18,
+  const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxNativeZoom: 19,
     maxZoom: 20,
-    attribution: 'Tiles &copy; Esri'
+    attribution: '&copy; OpenStreetMap'
   });
 
   const satelliteBase = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
