@@ -304,7 +304,7 @@
       box-shadow: 0 0 8px rgba(37, 99, 235, 0.8);
     }
 
-    /* Stile Cluster Personalizzato e Dinamico per Zona */
+    /* Stile Cluster Dinamico per Zona */
     .dynamic-cluster-marker {
       background: transparent;
       border: none;
@@ -603,7 +603,18 @@
     inputZone.innerHTML += `<option value="${z}">${z}</option>`;
   });
 
-  // 3. MAPPA E LIVELLI (Stradale di default)
+  // 3. MAPPA E LIVELLI
+  const map = L.map('map', {
+    center: [46.1689, 9.8715],
+    zoom: 13,
+    zoomControl: true,
+    preferCanvas: true
+  });
+
+  map.createPane('hybridOverlayPane');
+  map.getPane('hybridOverlayPane').style.zIndex = '650';
+  map.getPane('hybridOverlayPane').style.pointerEvents = 'none';
+
   const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxNativeZoom: 19,
     maxZoom: 21,
@@ -628,7 +639,6 @@
     pane: 'hybridOverlayPane'
   });
 
-  // Livello opzionale "Raggi X" con civici OSM semitrasparenti sopra il satellite
   const osmXrayOverlay = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxNativeZoom: 19,
     maxZoom: 21,
@@ -670,7 +680,6 @@
         }
       });
 
-      // Se tutti appartengono alla stessa zona, usa quel colore, altrimenti blu scuro
       let clusterColor = '#1e3a8a';
       if (zonesSet.size === 1) {
         const singleZone = zonesSet.values().next().value;
@@ -819,7 +828,7 @@
         weight: 2,
         opacity: 1,
         fillOpacity: 0.95,
-        zoneName: zoneStr // Passa la zona al cluster
+        zoneName: zoneStr
       });
 
       marker.bindPopup(() => buildPopupHTML(pt, lat, lng, zoneStr), {
