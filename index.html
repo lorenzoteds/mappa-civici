@@ -616,7 +616,8 @@
   map.getPane('hybridOverlayPane').style.pointerEvents = 'none';
 
   const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
+    maxNativeZoom: 19,
+    maxZoom: 20,
     attribution: '&copy; OpenStreetMap'
   });
 
