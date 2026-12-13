@@ -604,17 +604,6 @@
   });
 
   // 3. MAPPA E LIVELLI (Stradale di default)
-  const map = L.map('map', {
-    center: [46.1689, 9.8715],
-    zoom: 13,
-    zoomControl: true,
-    preferCanvas: true
-  });
-
-  map.createPane('hybridOverlayPane');
-  map.getPane('hybridOverlayPane').style.zIndex = '650';
-  map.getPane('hybridOverlayPane').style.pointerEvents = 'none';
-
   const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxNativeZoom: 19,
     maxZoom: 21,
@@ -622,20 +611,28 @@
   });
 
   const satelliteBase = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    maxNativeZoom: 19,
+    maxNativeZoom: 18,
     maxZoom: 21,
     attribution: 'Tiles &copy; Esri'
   });
 
   const roadLinesOverlay = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {
-    maxNativeZoom: 19,
+    maxNativeZoom: 18,
     maxZoom: 21,
     pane: 'hybridOverlayPane'
   });
 
   const textLabelsOverlay = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
     maxNativeZoom: 18,
-    maxZoom: 20,
+    maxZoom: 21,
+    pane: 'hybridOverlayPane'
+  });
+
+  // Livello opzionale "Raggi X" con civici OSM semitrasparenti sopra il satellite
+  const osmXrayOverlay = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxNativeZoom: 19,
+    maxZoom: 21,
+    opacity: 0.45,
     pane: 'hybridOverlayPane'
   });
 
@@ -648,7 +645,12 @@
     "🛰️ Ibrido": hybridGroup,
     "📷 Satellite": satelliteBase
   };
-  L.control.layers(baseMaps, null, { position: 'topright' }).addTo(map);
+
+  const overlayMaps = {
+    "🔢 Civici OSM su Satellite": osmXrayOverlay
+  };
+
+  L.control.layers(baseMaps, overlayMaps, { position: 'topright' }).addTo(map);
 
   // Cluster Dinamico per Zona
   const markersLayer = L.markerClusterGroup({
